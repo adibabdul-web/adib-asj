@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bagian Keahlian</title>
+
+  <!-- FONT GOOGLE POPPINS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* BAGIAN KEAHLIAN */
+    #keahlian {
+      position: relative;
+      background: url('abdul.jpg') no-repeat center/cover;
+      padding: 100px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    /* Overlay gelap */
+    #keahlian::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    #keahlian .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    #keahlian h2 {
+      font-size: 40px;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    /* GRID CARD 3 KOLOM */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* CARD */
+    .skill-card {
+      background: linear-gradient(135deg, #4b6cff, #8a2eff);
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s ease;
+    }
+
+    .skill-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .skill-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .skill-card p {
+      font-size: 15px;
+      line-height: 1.5;
+      opacity: 0.95;
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      #keahlian h2 {
+        font-size: 32px;
+      }
+    }
+
+    /* TOMBOL KEMBALI PALANG BAWAH */
+    .back-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #4b6cff, #8a2eff);
+      padding: 12px 0;
+      text-align: center;
+      z-index: 999;
+    }
+
+    .back-bar a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-bar a:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- BAGIAN KEAHLIAN -->
+<section id="keahlian">
+  <div class="content">
+    <h2>Keahlian Saya</h2>
+
+    <div class="skills-container">
+
+      <!-- Tukang Sablon -->
+      <div class="skill-card">
+        <div class="skill-icon">🖨️</div>
+        <h3>Tukang Sablon</h3>
+        <p>Menguasai berbagai teknik sablon seperti Plastisol, DTF, Reflektif, dan Glow in The Dark.</p>
+      </div>
+
+      <!-- Desain -->
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>Desain</h3>
+        <p>Membuat desain menarik di Canva, Capcut, dan Adobe Photoshop.</p>
+      </div>
+
+      <!-- Responsive Design -->
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Website tampil baik di semua perangkat — desktop, tablet, dan smartphone.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOMBOL KEMBALI -->
+<div class="back-bar">
+  <a href="mas adib.html">
+    Kembali
+  </a>
+</div>
+
+<script>
+  // Animasi fade-in saat discroll
+  const cards = document.querySelectorAll('.skill-card');
+
+  function showCards() {
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 50) {
+        card.classList.add('show');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', showCards);
+  window.addEventListener('load', showCards);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tentang Saya — Adib Abdul</title>
+  <style>
+    /* Reset ringan */
+    *, *::before, *::after { box-sizing: border-box; }
+    html,body { margin:0; padding:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#e6eefc; background: #0b1220; }
+
+    /* Latar dan container */
+    .wrap {
+      max-width: 1000px;
+      margin: 36px auto;
+      padding: 26px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Kartu profil kiri */
+    .card {
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(8,10,18,0.85), rgba(2,6,12,0.55));
+      box-shadow: 0 12px 30px rgba(2,6,12,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      display:block;
+      margin: 6px auto 12px;
+      border: 6px solid rgba(255,255,255,0.04);
+      background: linear-gradient(135deg,#0f172a,#0b3b7a);
+    }
+
+    .name { font-size:1.35rem; font-weight:700; margin:8px 0 4px; color:#f0f7ff; }
+    .role { font-size:0.95rem; color: rgba(230,238,252,0.75); margin:0 0 12px; }
+
+    .contact {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:12px;
+      font-size:0.95rem;
+    }
+    .contact a, .contact .item {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      text-decoration:none;
+      color: #dbeeff;
+      background: linear-gradient(90deg, rgba(11,60,140,0.08), rgba(0,0,0,0.06));
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .contact a:hover { transform: translateY(-2px); transition: .15s ease; }
+
+    /* Konten kanan */
+    .content {
+      border-radius: 14px;
+      padding:20px;
+      background: linear-gradient(180deg, rgba(7,12,24,0.7), rgba(3,6,12,0.5));
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 30px rgba(2,6,12,0.55);
+    }
+    .section-title {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .section-title h3 {
+      margin:0;
+      font-size:1.05rem;
+      color:#eaf4ff;
+    }
+
+    .bio {
+      color: rgba(230,238,252,0.9);
+      margin-bottom:18px;
+      line-height:1.6;
+    }
+
+    /* Skills */
+    .skills { display:grid; gap:12px; }
+    .skill {
+      display:grid;
+      grid-template-columns: 1fr 64px;
+      gap:12px;
+      align-items:center;
+    }
+    .skill-name { font-weight:600; color:#eaf4ff; font-size:0.95rem; }
+
+    .bar {
+      height:12px;
+      background: rgba(255,255,255,0.06);
+      border-radius:999px;
+      overflow:hidden;
+      box-shadow: inset 0 -2px 6px rgba(0,0,0,0.5);
+    }
+    /* Progress gradient (blue -> black-ish) */
+    .bar > span {
+      display:block;
+      height:100%;
+      border-radius:999px;
+      background: linear-gradient(90deg, #2ea1ff, #0b3b7a 60%, #05060a 100%);
+      box-shadow: 0 6px 14px rgba(11,60,140,0.18);
+      width: 60%; /* override inline untuk tiap skill */
+      transition: width .7s cubic-bezier(.2,.9,.2,1);
+    }
+
+    .percent { text-align:right; font-size:0.9rem; color:#cfe7ff; }
+
+    /* CTA */
+    .actions {
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .btn {
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:0.95rem;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg,#2ea1ff,#0b3b7a);
+      color:#071025;
+      box-shadow: 0 12px 30px rgba(11,60,140,0.18);
+    }
+    .btn-ghost {
+      background: transparent;
+      color:#dbeeff;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Responsive */
+    @media (max-width:880px) {
+      .about { grid-template-columns: 1fr; }
+      .avatar { width:140px; height:140px; }
+    }
+    @media (max-width:420px) {
+      .avatar { width:120px; height:120px; }
+      .contact a { font-size:0.9rem; padding:7px; }
+    }
+
+    /* Small helper icons (text-only, no external icons) */
+    .ic { opacity:0.9; font-weight:700; width:26px; display:inline-block; text-align:center; color:#aee0ff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="about">
+      <!-- KIRI: Kartu profil -->
+      <aside class="card" aria-labelledby="nama">
+        <!-- Ganti src ke foto kamu jika ada -->
+        <img class="avatar" src="bar.jpg" alt="Foto Adib Abdul" />
+        <div id="nama" class="name">Adib Abdul</div>
+        <div class="role">Pelajar SMK &amp; Front-end Developer Pemula</div>
+
+
+
+      <!-- KANAN: Konten Tentang Saya -->
+      <section class="content" aria-labelledby="tentang">
+        <div class="section-title">
+          <h3 id="tentang">Tentang Saya</h3>
+        </div>
+
+        <div class="bio">
+          Halo — saya <strong>Adib</strong>. Saya adalah seorang mahasiswa yang memiliki minat besar di bidang teknologi AI, konten kreator, dan desain kaos sablon.
+        Saya terus belajar membuat desain kaos di aplikasi Canva, Capcut, dan Photoshop Adobe. 
+        Saya juga selalu penasaran dengan perkembangan teknologi baru seperti kecerdasan buatan (AI)
+        </div>
+
+     
+
+
+        <div class="actions">
+          <a class="btn btn-primary" href="mas adib.html">Kembali</a>
+
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
